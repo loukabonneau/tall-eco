@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tall-Eco · Collecte de cartons</title>
+<title>Tallineau · Collecte de cartons</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600&display=swap">
 <style>
 /*
 VOICE: direct, pratique, artisanal — une entreprise de carton qui vient chercher vos cartons.
 IDEA: une étiquette d'expédition collée sur un carton kraft.
-PICTURE: le formulaire lui-même, sur l'étiquette blanche, avec un tampon "Tall-Eco".
+PICTURE: le formulaire lui-même, sur l'étiquette blanche, avec un tampon "Tallineau".
 COLOUR and TYPE: kraft #c9a06a dominant, encre noire, tampon rouge #c8371e ; Archivo Black + Archivo.
 LAYOUT: bande kraft pleine largeur, titre modeste, étiquette-formulaire en une colonne, tableau des demandes en dessous.
 */
@@ -78,13 +78,13 @@ foot,.foot{display:block;text-align:center;font-size:13px;color:var(--soft);padd
         <path d="M6 18l20 9 20-9M26 27v22" fill="none" stroke="#1b1712" stroke-width="2.4" stroke-linejoin="round"/>
         <path d="M16 13.5l20 9v6" fill="none" stroke="#c8371e" stroke-width="3"/>
       </svg>
-      <div><b>Tall-Eco</b><span>Collecte et revalorisation de cartons</span></div>
+      <div><b>Tallineau</b><span>Collecte et revalorisation de cartons</span></div>
     </div>
     <h1>Vos cartons, on vient les chercher.</h1>
     <p class="lead">Remplissez cette étiquette en une minute : nous passons récupérer vos cartons usagés pendant vos heures d'ouverture.</p>
 
     <form class="label" id="form" novalidate>
-      <div class="stamp">COLLECTE<small>Tall-Eco</small></div>
+      <div class="stamp">COLLECTE<small>Tallineau</small></div>
 
       <div class="f">
         <label for="entreprise">Nom de l'entreprise</label>
@@ -131,7 +131,7 @@ foot,.foot{display:block;text-align:center;font-size:13px;color:var(--soft);padd
 
 
 
-<span class="foot">Tall-Eco · maquette réalisée dans le cadre d'un projet étudiant</span>
+<span class="foot">Tallineau · maquette réalisée dans le cadre d'un projet étudiant</span>
 
 <script>
 {
@@ -173,7 +173,7 @@ $("form").addEventListener("submit",async e=>{
   try{
     const body=new URLSearchParams({entreprise:d.entreprise,cartons:d.cartons,adresse:d.adresse,jours:d.jours.join(", "),ouverture:d.ouverture,fermeture:d.fermeture,precisions:d.precisions});
     await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",body});
-    showMsg(`Merci ! Demande enregistrée pour ${d.cartons} carton${d.cartons>1?"s":""}. Tall-Eco passera ${d.jours.join(", ")} entre ${d.ouverture} et ${d.fermeture}.`,true);
+    showMsg(`Merci ! Demande enregistrée pour ${d.cartons} carton${d.cartons>1?"s":""}. Tallineau passera ${d.jours.join(", ")} entre ${d.ouverture} et ${d.fermeture}.`,true);
     $("form").reset();$("days").querySelectorAll("input").forEach((x,i)=>x.checked=i<5);qty.value=10;
   }catch(err){showMsg("L'envoi a échoué. Réessayez dans un instant.",false);}
   finally{btn.disabled=false;btn.textContent="Demander la collecte";}
