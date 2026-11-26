@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tall-Eco · Collecte de cartons</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600&display=swap">
+<style>
+/*
+VOICE: direct, pratique, artisanal — une entreprise de carton qui vient chercher vos cartons.
+IDEA: une étiquette d'expédition collée sur un carton kraft.
+PICTURE: le formulaire lui-même, sur l'étiquette blanche, avec un tampon "Tall-Eco".
+COLOUR and TYPE: kraft #c9a06a dominant, encre noire, tampon rouge #c8371e ; Archivo Black + Archivo.
+LAYOUT: bande kraft pleine largeur, titre modeste, étiquette-formulaire en une colonne, tableau des demandes en dessous.
+*/
+:root{color-scheme:light dark;--kraft:light-dark(#c9a06a,#3a2b1c);--kraft2:light-dark(#b88d57,#2c2015);--bg:light-dark(#efe6d8,#17120d);--ink:light-dark(#1b1712,#f3ece2);--label:light-dark(#fffdf8,#221b14);--line:light-dark(#d9cfc0,#4a3c2d);--soft:light-dark(#6b5f50,#b8ab99);--red:light-dark(#c8371e,#ff7a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.top{background:var(--kraft);background-image:repeating-linear-gradient(90deg,transparent 0 22px,rgba(0,0,0,.035) 22px 24px)}
+.wrap{max-width:640px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.brand svg{width:52px;height:52px;flex:none}
+.brand b{font:28px/1 "Archivo Black",sans-serif;letter-spacing:-.01em}
+.brand span{display:block;font-size:14px;color:light-dark(#4a3a26,#cdb89a)}
+h1{font:clamp(30px,6vw,44px)/1.05 "Archivo Black",sans-serif;margin:0 0 10px;text-wrap:balance}
+.lead{margin:0 0 26px;max-width:52ch}
+.label{position:relative;background:var(--label);border-radius:6px;padding:clamp(20px,4vw,34px);box-shadow:0 1px 0 rgba(0,0,0,.08),0 18px 40px -18px rgba(40,25,5,.45);border:1px solid var(--line)}
+.label::before{content:"";position:absolute;inset:8px;border:1.5px dashed var(--line);border-radius:3px;pointer-events:none}
+.stamp{position:absolute;top:14px;right:16px;transform:rotate(-9deg);border:2.5px solid var(--red);color:var(--red);border-radius:6px;padding:4px 10px;font:14px/1.1 "Archivo Black",sans-serif;text-align:center;opacity:.85}
+.stamp small{display:block;font:600 11px Archivo,sans-serif}
+.f{position:relative;margin-bottom:20px}
+.f>label,.f>legend{display:block;font-weight:600;margin-bottom:6px}
+.f .hint{font-size:14px;color:var(--soft);margin:-2px 0 8px}
+fieldset{border:0;padding:0;margin:0 0 20px}
+input,textarea,select{width:100%;font:16px Archivo,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:6px;padding:11px 12px;min-height:46px}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:3px solid var(--red);outline-offset:1px;border-color:transparent}
+.qty{display:flex;align-items:stretch;gap:8px}
+.qty button{flex:none;width:46px;font:22px/1 "Archivo Black",sans-serif;background:var(--kraft);color:var(--ink);border:0;border-radius:6px;cursor:pointer}
+.qty input{text-align:center;font-size:20px;font-weight:600}
+.days{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.days label{position:relative}
+.days input{position:absolute;opacity:0;width:1px;height:1px}
+.days span{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:44px;padding:0 10px;border:1.5px solid var(--line);border-radius:22px;cursor:pointer;font-weight:600;user-select:none}
+.days input:checked+span{background:var(--ink);color:var(--label);border-color:var(--ink)}
+.days input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.row label{font-size:14px;color:var(--soft);display:block;margin-bottom:4px}
+.send{width:100%;min-height:52px;border:0;border-radius:6px;background:var(--ink);color:var(--label);font:18px "Archivo Black",sans-serif;cursor:pointer;margin-top:4px}
+.send:disabled{opacity:.55;cursor:wait}
+.err{color:var(--red);font-size:14px;margin-top:6px;min-height:1em}
+.msg{border-radius:6px;padding:14px 16px;margin-top:16px;font-weight:500;display:none}
+.msg.ok{display:block;background:light-dark(#e9f1e4,#1e2b1a);border:1.5px solid light-dark(#9cb98a,#4c6b3e)}
+.msg.ko{display:block;background:light-dark(#fbe9e5,#3a1a14);border:1.5px solid var(--red)}
+.list h2{font:26px/1.1 "Archivo Black",sans-serif;margin:0 0 6px}
+.list .hint{color:var(--soft);margin:0 0 16px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--label);border:1px solid var(--line);border-radius:6px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft);font-weight:600}
+td.n{text-align:right;font-weight:600;white-space:nowrap}
+.empty{padding:18px;color:var(--soft);background:var(--label);border:1px dashed var(--line);border-radius:6px}
+foot,.foot{display:block;text-align:center;font-size:13px;color:var(--soft);padding:24px 16px 36px}
+@media(max-width:600px){.stamp{position:static;display:inline-block;margin-bottom:14px}.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}.stack td.n{white-space:normal}}
+@media(prefers-reduced-motion:no-preference){.label{animation:drop .5s ease-out both}@keyframes drop{from{transform:translateY(10px) rotate(-.6deg);opacity:0}to{transform:none;opacity:1}}}
+</style>
+<script>/*stack*/new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<section class="band top">
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 52 52" aria-hidden="true">
+        <path d="M6 18 26 9l20 9v22l-20 9-20-9z" fill="#e2bf8c" stroke="#1b1712" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M6 18l20 9 20-9M26 27v22" fill="none" stroke="#1b1712" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M16 13.5l20 9v6" fill="none" stroke="#c8371e" stroke-width="3"/>
+      </svg>
+      <div><b>Tall-Eco</b><span>Collecte et revalorisation de cartons</span></div>
+    </div>
+    <h1>Vos cartons, on vient les chercher.</h1>
+    <p class="lead">Remplissez cette étiquette en une minute : nous passons récupérer vos cartons usagés pendant vos heures d'ouverture.</p>
+
+    <form class="label" id="form" novalidate>
+      <div class="stamp">COLLECTE<small>Tall-Eco</small></div>
+
+      <div class="f">
+        <label for="entreprise">Nom de l'entreprise</label>
+        <input id="entreprise" name="entreprise" autocomplete="organization" required maxlength="120" placeholder="Ex. Boulangerie du Port">
+        <div class="err" id="e-entreprise"></div>
+      </div>
+
+      <div class="f">
+        <label for="cartons">Nombre de cartons</label>
+        <p class="hint">Une estimation suffit.</p>
+        <div class="qty">
+          <button type="button" id="moins" aria-label="Retirer un carton">−</button>
+          <input id="cartons" name="cartons" type="number" inputmode="numeric" min="1" max="10000" value="10" required>
+          <button type="button" id="plus" aria-label="Ajouter un carton">+</button>
+        </div>
+        <div class="err" id="e-cartons"></div>
+      </div>
+
+      <div class="f">
+        <label for="adresse">Adresse de collecte</label>
+        <p class="hint">Où faut-il venir chercher les cartons ? Précisez l'accès si besoin (quai, cour, portail…).</p>
+        <textarea id="adresse" name="adresse" autocomplete="street-address" required maxlength="400" placeholder="N°, rue, code postal, ville"></textarea>
+        <div class="err" id="e-adresse"></div>
+      </div>
+
+      <fieldset class="f">
+        <legend>Horaires d'ouverture</legend>
+        <p class="hint">Jours où l'on peut passer, puis la plage horaire.</p>
+        <div class="days" id="days"></div>
+        <div class="row">
+          <div><label for="ouv">Ouverture</label><input id="ouv" type="time" value="08:00"></div>
+          <div><label for="ferm">Fermeture</label><input id="ferm" type="time" value="18:00"></div>
+        </div>
+        <div style="margin-top:10px"><label for="prec" style="font-size:14px;color:var(--soft);display:block;margin-bottom:4px">Précisions (facultatif)</label>
+        <input id="prec" maxlength="200" placeholder="Ex. fermé de 12h à 14h"></div>
+        <div class="err" id="e-horaires"></div>
+      </fieldset>
+
+      <button class="send" id="send" type="submit">Demander la collecte</button>
+      <div class="msg" id="msg" role="status"></div>
+    </form>
+  </div>
+</section>
+
+
+
+<span class="foot">Tall-Eco · maquette réalisée dans le cadre d'un projet étudiant</span>
+
+<script>
+{
+const JOURS=["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+$("days").innerHTML=JOURS.map((j,i)=>`<label><input type="checkbox" value="${j}" ${i<5?"checked":""}><span>${j}</span></label>`).join("");
+
+const qty=$("cartons");
+const step=d=>{const v=Math.max(1,Math.min(10000,(parseInt(qty.value,10)||0)+d));qty.value=v;};
+$("moins").addEventListener("click",()=>step(-1));
+$("plus").addEventListener("click",()=>step(1));
+
+// ⚙️ Colle ici l'URL de ton script Google Apps Script (voir README.md)
+const SCRIPT_URL="https://script.google.com/macros/s/AKfycbyjfoG4MNYWCrFR8TE-I5JUUoyfkJuuTJCVb1_kBuqfTUuQHmfKjiT08ncn1G5PAw4Y7w/exec";
+const showMsg=(t,ok)=>{const m=$("msg");m.textContent=t;m.className="msg "+(ok?"ok":"ko");};
+
+function validate(){
+  let ok=true;const set=(k,t)=>{$("e-"+k).textContent=t;if(t)ok=false;};
+  set("entreprise",$("entreprise").value.trim()?"":"Indiquez le nom de l'entreprise.");
+  const n=parseInt(qty.value,10);
+  set("cartons",n>=1&&n<=10000?"":"Indiquez un nombre entre 1 et 10 000.");
+  set("adresse",$("adresse").value.trim().length>=8?"":"Indiquez l'adresse complète de collecte.");
+  const jours=[...document.querySelectorAll("#days input:checked")].map(x=>x.value);
+  let h="";
+  if(!jours.length)h="Choisissez au moins un jour.";
+  else if(!$("ouv").value||!$("ferm").value)h="Indiquez la plage horaire.";
+  else if($("ouv").value>=$("ferm").value)h="L'heure de fermeture doit être après l'ouverture.";
+  set("horaires",h);
+  return ok?{entreprise:$("entreprise").value.trim(),cartons:n,adresse:$("adresse").value.trim(),jours,ouverture:$("ouv").value,fermeture:$("ferm").value,precisions:$("prec").value.trim()}:null;
+}
+
+$("form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const d=validate();
+  if(!d){showMsg("Il manque quelques informations, voir ci-dessus.",false);return;}
+  if(!SCRIPT_URL.startsWith("https://")){showMsg("Le formulaire n'est pas encore relié à la base de données (voir README.md).",false);return;}
+  const btn=$("send");btn.disabled=true;btn.textContent="Envoi…";
+  try{
+    const body=new URLSearchParams({entreprise:d.entreprise,cartons:d.cartons,adresse:d.adresse,jours:d.jours.join(", "),ouverture:d.ouverture,fermeture:d.fermeture,precisions:d.precisions});
+    await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",body});
+    showMsg(`Merci ! Demande enregistrée pour ${d.cartons} carton${d.cartons>1?"s":""}. Tall-Eco passera ${d.jours.join(", ")} entre ${d.ouverture} et ${d.fermeture}.`,true);
+    $("form").reset();$("days").querySelectorAll("input").forEach((x,i)=>x.checked=i<5);qty.value=10;
+  }catch(err){showMsg("L'envoi a échoué. Réessayez dans un instant.",false);}
+  finally{btn.disabled=false;btn.textContent="Demander la collecte";}
+});
+
+
+}
+</script>
+</body>
+</html>
