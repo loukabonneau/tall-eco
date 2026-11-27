@@ -3,111 +3,139 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tallineau · Collecte de cartons</title>
+<title>Tall-Eco · Collecte de cartons par Tallineau</title>
+<meta name="description" content="Demandez la collecte de vos emballages carton par Tallineau (Vertou) : estimation, adresse, horaires.">
+<link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@500;700&family=Open+Sans:wght@400;600;700&display=swap">
 <style>
 /*
-VOICE: direct, pratique, artisanal — une entreprise de carton qui vient chercher vos cartons.
-IDEA: une étiquette d'expédition collée sur un carton kraft.
-PICTURE: le formulaire lui-même, sur l'étiquette blanche, avec un tampon "Tallineau".
-COLOUR and TYPE: kraft #c9a06a dominant, encre noire, tampon rouge #c8371e ; Archivo Black + Archivo.
-LAYOUT: bande kraft pleine largeur, titre modeste, étiquette-formulaire en une colonne, tableau des demandes en dessous.
+VOICE: clair, pro, rassurant — un service de collecte d'une entreprise d'emballage.
+IDEA: la carte de zone de collecte d'un transporteur : un cercle de 100 km autour de Vertou.
+PICTURE: le formulaire, et à côté la carte radar qui place l'adresse du client par rapport au cercle.
+COLOUR and TYPE: bleu Tallineau #1179bd dominant, vert #74b859 (dans la zone), jaune #f6e94a (accent) ; Ubuntu + Open Sans.
+LAYOUT: en-tête blanc avec logo, bande bleue de titre, deux colonnes formulaire / carte, empilées sur mobile.
 */
-:root{color-scheme:light dark;--kraft:light-dark(#c9a06a,#3a2b1c);--kraft2:light-dark(#b88d57,#2c2015);--bg:light-dark(#efe6d8,#17120d);--ink:light-dark(#1b1712,#f3ece2);--label:light-dark(#fffdf8,#221b14);--line:light-dark(#d9cfc0,#4a3c2d);--soft:light-dark(#6b5f50,#b8ab99);--red:light-dark(#c8371e,#ff7a5c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--blue:#1179bd;--blue-d:#0b5d93;--blue-l:#e8f2fa;--green:#74b859;--green-d:#3f7d2a;--green-l:#eef7ea;--yellow:#f6e94a;--red:#c8371e;--red-l:#fcebe7;--ink:#14324a;--soft:#5a6b7a;--line:#d5e1ea;--bg:#f5f8fb}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
-.top{background:var(--kraft);background-image:repeating-linear-gradient(90deg,transparent 0 22px,rgba(0,0,0,.035) 22px 24px)}
-.wrap{max-width:640px;margin:0 auto}
-.brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
-.brand svg{width:52px;height:52px;flex:none}
-.brand b{font:28px/1 "Archivo Black",sans-serif;letter-spacing:-.01em}
-.brand span{display:block;font-size:14px;color:light-dark(#4a3a26,#cdb89a)}
-h1{font:clamp(30px,6vw,44px)/1.05 "Archivo Black",sans-serif;margin:0 0 10px;text-wrap:balance}
-.lead{margin:0 0 26px;max-width:52ch}
-.label{position:relative;background:var(--label);border-radius:6px;padding:clamp(20px,4vw,34px);box-shadow:0 1px 0 rgba(0,0,0,.08),0 18px 40px -18px rgba(40,25,5,.45);border:1px solid var(--line)}
-.label::before{content:"";position:absolute;inset:8px;border:1.5px dashed var(--line);border-radius:3px;pointer-events:none}
-.stamp{position:absolute;top:14px;right:16px;transform:rotate(-9deg);border:2.5px solid var(--red);color:var(--red);border-radius:6px;padding:4px 10px;font:14px/1.1 "Archivo Black",sans-serif;text-align:center;opacity:.85}
-.stamp small{display:block;font:600 11px Archivo,sans-serif}
-.f{position:relative;margin-bottom:20px}
-.f>label,.f>legend{display:block;font-weight:600;margin-bottom:6px}
-.f .hint{font-size:14px;color:var(--soft);margin:-2px 0 8px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Open Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Ubuntu,"Open Sans",sans-serif;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+header{background:#fff;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px;flex-wrap:wrap}
+header img{height:56px;width:auto;display:block}
+header .tag{font:700 15px Ubuntu,sans-serif;color:var(--green-d);background:var(--green-l);border-radius:20px;padding:6px 14px}
+.hero{background:var(--blue);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{padding-block:clamp(28px,4vw,52px);position:relative;z-index:1}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.05;text-wrap:balance;max-width:20ch}
+.hero p{margin:12px 0 0;max-width:56ch;font-size:17px;opacity:.95}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;border:34px solid var(--yellow)}
+.hero::before{content:"";position:absolute;right:40px;bottom:-110px;width:200px;height:200px;border-radius:50%;background:var(--green);opacity:.9}
+.main{padding-block:clamp(24px,4vw,48px)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(18px,3vw,36px);align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,32px);box-shadow:0 10px 30px -18px rgba(17,121,189,.35)}
+.card h2{font-size:24px;margin-bottom:4px}
+.card .sub{color:var(--soft);margin:0 0 22px}
+.f{margin-bottom:20px;position:relative}
+.f>label,.f>legend{display:block;font-weight:700;margin-bottom:6px}
+.hint{font-size:14px;color:var(--soft);margin:-2px 0 8px}
+.opt{font-weight:400;color:var(--soft);font-size:14px}
 fieldset{border:0;padding:0;margin:0 0 20px}
-input,textarea,select{width:100%;font:16px Archivo,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:6px;padding:11px 12px;min-height:46px}
-textarea{min-height:84px;resize:vertical}
-input:focus,textarea:focus,select:focus,button:focus-visible{outline:3px solid var(--red);outline-offset:1px;border-color:transparent}
-.qty{display:flex;align-items:stretch;gap:8px}
-.qty button{flex:none;width:46px;font:22px/1 "Archivo Black",sans-serif;background:var(--kraft);color:var(--ink);border:0;border-radius:6px;cursor:pointer}
-.qty input{text-align:center;font-size:20px;font-weight:600}
-.days{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+input,textarea{width:100%;font:16px "Open Sans",sans-serif;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:11px 12px;min-height:46px}
+input:focus,textarea:focus,button:focus-visible{outline:3px solid var(--yellow);outline-offset:1px;border-color:var(--blue)}
+.qty{display:flex;gap:8px}
+.qty button{flex:none;width:46px;border:0;border-radius:8px;background:var(--blue-l);color:var(--blue);font:700 22px Ubuntu,sans-serif;cursor:pointer}
+.qty input{text-align:center;font-size:20px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips button{border:1.5px solid var(--line);background:#fff;border-radius:20px;min-height:40px;padding:0 14px;font:600 14px "Open Sans",sans-serif;color:var(--ink);cursor:pointer}
+.chips button:hover{border-color:var(--blue);color:var(--blue)}
+.sugg{position:absolute;left:0;right:0;top:100%;z-index:5;background:#fff;border:1.5px solid var(--blue);border-top:0;border-radius:0 0 8px 8px;margin:-4px 0 0;padding:4px 0;list-style:none;box-shadow:0 12px 24px -12px rgba(0,0,0,.25);display:none}
+.sugg li{padding:10px 12px;cursor:pointer;line-height:1.3}
+.sugg li small{display:block;color:var(--soft)}
+.sugg li[aria-selected=true],.sugg li:hover{background:var(--blue-l)}
+.days{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .days label{position:relative}
 .days input{position:absolute;opacity:0;width:1px;height:1px}
-.days span{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:44px;padding:0 10px;border:1.5px solid var(--line);border-radius:22px;cursor:pointer;font-weight:600;user-select:none}
-.days input:checked+span{background:var(--ink);color:var(--label);border-color:var(--ink)}
-.days input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+.days span{display:inline-flex;align-items:center;justify-content:center;min-width:54px;height:44px;padding:0 10px;border:1.5px solid var(--line);border-radius:22px;cursor:pointer;font-weight:700;user-select:none}
+.days input:checked+span{background:var(--blue);color:#fff;border-color:var(--blue)}
+.days input:focus-visible+span{outline:3px solid var(--yellow);outline-offset:2px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.row label{font-size:14px;color:var(--soft);display:block;margin-bottom:4px}
-.send{width:100%;min-height:52px;border:0;border-radius:6px;background:var(--ink);color:var(--label);font:18px "Archivo Black",sans-serif;cursor:pointer;margin-top:4px}
-.send:disabled{opacity:.55;cursor:wait}
-.err{color:var(--red);font-size:14px;margin-top:6px;min-height:1em}
-.msg{border-radius:6px;padding:14px 16px;margin-top:16px;font-weight:500;display:none}
-.msg.ok{display:block;background:light-dark(#e9f1e4,#1e2b1a);border:1.5px solid light-dark(#9cb98a,#4c6b3e)}
-.msg.ko{display:block;background:light-dark(#fbe9e5,#3a1a14);border:1.5px solid var(--red)}
-.list h2{font:26px/1.1 "Archivo Black",sans-serif;margin:0 0 6px}
-.list .hint{color:var(--soft);margin:0 0 16px}
-.scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;background:var(--label);border:1px solid var(--line);border-radius:6px}
-th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:14px;color:var(--soft);font-weight:600}
-td.n{text-align:right;font-weight:600;white-space:nowrap}
-.empty{padding:18px;color:var(--soft);background:var(--label);border:1px dashed var(--line);border-radius:6px}
-foot,.foot{display:block;text-align:center;font-size:13px;color:var(--soft);padding:24px 16px 36px}
-@media(max-width:600px){.stamp{position:static;display:inline-block;margin-bottom:14px}.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}.stack td.n{white-space:normal}}
-@media(prefers-reduced-motion:no-preference){.label{animation:drop .5s ease-out both}@keyframes drop{from{transform:translateY(10px) rotate(-.6deg);opacity:0}to{transform:none;opacity:1}}}
+.row label,.small-l{font-size:14px;color:var(--soft);display:block;margin-bottom:4px}
+.err{color:var(--red);font-size:14px;margin-top:6px}
+.err:empty{display:none}
+.inline{font-weight:700;font-size:15px;margin-top:8px}.inline:empty{display:none}.inline.in{color:var(--green-d)}.inline.out{color:var(--red)}
+.send{width:100%;min-height:54px;border:0;border-radius:10px;background:var(--green);color:#fff;font:700 18px Ubuntu,sans-serif;cursor:pointer;transition:background .15s}
+.send:hover{background:var(--green-d)}
+.send:disabled{background:#b9c6cf;cursor:not-allowed}
+.msg{border-radius:10px;padding:14px 16px;margin-top:16px;font-weight:600}
+.msg:empty{display:none}
+.msg.ok{background:var(--green-l);border:1.5px solid var(--green);color:var(--green-d)}
+.msg.ko{background:var(--red-l);border:1.5px solid var(--red);color:var(--red)}
+.side{position:sticky;top:16px}
+.zone h2{font-size:22px}
+.fig{position:relative;aspect-ratio:1/1;margin:14px 0 4px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.verdict{border-radius:12px;padding:16px 18px;margin-top:12px}
+.verdict b{display:block;font:700 30px/1.1 Ubuntu,sans-serif;white-space:nowrap}
+.verdict.wait{background:var(--blue-l);color:var(--ink)}
+.verdict.in{background:var(--green-l);color:var(--green-d)}
+.verdict.out{background:var(--red-l);color:var(--red)}
+.verdict p{margin:6px 0 0;font-weight:600}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+footer{background:var(--ink);color:#cfdbe5;font-size:14px}
+footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+@media(max-width:600px){header img{height:44px}.hero::after{display:none}.hero::before{display:none}}
+@media(prefers-reduced-motion:no-preference){#pin{transition:transform .5s ease}}
 </style>
-<script>/*stack*/new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<section class="band top">
+<header>
   <div class="wrap">
-    <div class="brand">
-      <svg viewBox="0 0 52 52" aria-hidden="true">
-        <path d="M6 18 26 9l20 9v22l-20 9-20-9z" fill="#e2bf8c" stroke="#1b1712" stroke-width="2.4" stroke-linejoin="round"/>
-        <path d="M6 18l20 9 20-9M26 27v22" fill="none" stroke="#1b1712" stroke-width="2.4" stroke-linejoin="round"/>
-        <path d="M16 13.5l20 9v6" fill="none" stroke="#c8371e" stroke-width="3"/>
-      </svg>
-      <div><b>Tallineau</b><span>Collecte et revalorisation de cartons</span></div>
-    </div>
-    <h1>Vos cartons, on vient les chercher.</h1>
-    <p class="lead">Remplissez cette étiquette en une minute : nous passons récupérer vos cartons usagés pendant vos heures d'ouverture.</p>
+    <img src="logo.png" alt="Tallineau – Solutions d'emballage" width="738" height="228">
+    <span class="tag">Tall-Eco · collecte de cartons</span>
+  </div>
+</header>
 
-    <form class="label" id="form" novalidate>
-      <div class="stamp">COLLECTE<small>Tallineau</small></div>
+<section class="hero">
+  <div class="wrap">
+    <h1>Vos emballages carton, on vient les chercher.</h1>
+    <p>Tall-Eco, le service de collecte de Tallineau, récupère vos cartons usagés dans un rayon de 100 km autour de Vertou. Remplissez le formulaire : on vous dit tout de suite si vous êtes dans la zone.</p>
+  </div>
+</section>
+
+<main class="main">
+  <div class="wrap grid">
+    <form class="card" id="form" novalidate>
+      <h2>Demande de collecte</h2>
+      <p class="sub">Environ 1 minute.</p>
 
       <div class="f">
         <label for="entreprise">Nom de l'entreprise</label>
-        <input id="entreprise" name="entreprise" autocomplete="organization" required maxlength="120" placeholder="Ex. Boulangerie du Port">
+        <input id="entreprise" autocomplete="organization" maxlength="120" placeholder="Ex. Boulangerie du Port">
         <div class="err" id="e-entreprise"></div>
       </div>
 
       <div class="f">
-        <label for="cartons">Nombre de cartons</label>
-        <p class="hint">Une estimation suffit.</p>
+        <label for="cartons">Estimation du nombre de cartons</label>
+        <p class="hint">Un ordre de grandeur suffit.</p>
         <div class="qty">
-          <button type="button" id="moins" aria-label="Retirer un carton">−</button>
-          <input id="cartons" name="cartons" type="number" inputmode="numeric" min="1" max="10000" value="10" required>
-          <button type="button" id="plus" aria-label="Ajouter un carton">+</button>
+          <button type="button" id="moins" aria-label="Retirer 5 cartons">−</button>
+          <input id="cartons" type="number" inputmode="numeric" min="1" max="100000" value="20">
+          <button type="button" id="plus" aria-label="Ajouter 5 cartons">+</button>
         </div>
+        <div class="chips" id="chips"></div>
         <div class="err" id="e-cartons"></div>
       </div>
 
-      <div class="f">
-        <label for="adresse">Adresse de collecte</label>
-        <p class="hint">Où faut-il venir chercher les cartons ? Précisez l'accès si besoin (quai, cour, portail…).</p>
-        <textarea id="adresse" name="adresse" autocomplete="street-address" required maxlength="400" placeholder="N°, rue, code postal, ville"></textarea>
+      <div class="f" id="f-adresse">
+        <label for="adresse">Adresse où venir chercher les cartons</label>
+        <p class="hint">Commencez à taper puis choisissez l'adresse dans la liste.</p>
+        <input id="adresse" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg" maxlength="200" placeholder="N°, rue, code postal, ville">
+        <ul class="sugg" id="sugg" role="listbox"></ul>
         <div class="err" id="e-adresse"></div>
+        <div class="inline" id="inline"></div>
       </div>
 
       <fieldset class="f">
@@ -118,68 +146,214 @@ foot,.foot{display:block;text-align:center;font-size:13px;color:var(--soft);padd
           <div><label for="ouv">Ouverture</label><input id="ouv" type="time" value="08:00"></div>
           <div><label for="ferm">Fermeture</label><input id="ferm" type="time" value="18:00"></div>
         </div>
-        <div style="margin-top:10px"><label for="prec" style="font-size:14px;color:var(--soft);display:block;margin-bottom:4px">Précisions (facultatif)</label>
-        <input id="prec" maxlength="200" placeholder="Ex. fermé de 12h à 14h"></div>
+        <div style="margin-top:10px">
+          <label class="small-l" for="prec">Précisions (facultatif)</label>
+          <input id="prec" maxlength="200" placeholder="Ex. fermé de 12h à 14h, accès par le quai">
+        </div>
         <div class="err" id="e-horaires"></div>
       </fieldset>
 
+      <div class="f">
+        <label for="contact">Téléphone ou e-mail <span class="opt">(facultatif)</span></label>
+        <input id="contact" autocomplete="tel" maxlength="120" placeholder="Pour confirmer le passage">
+      </div>
+
       <button class="send" id="send" type="submit">Demander la collecte</button>
-      <div class="msg" id="msg" role="status"></div>
+      <div class="msg" id="msg" role="status" aria-live="polite"></div>
     </form>
+
+    <aside class="side">
+      <div class="card zone">
+        <h2>Zone de collecte</h2>
+        <div class="fig"><svg id="map" viewBox="0 0 400 400" role="img" aria-label="Carte de la zone de collecte de 100 km autour de Vertou"></svg></div>
+        <div class="verdict wait" id="verdict" aria-live="polite">
+          <b>— km</b>
+          <p>Saisissez votre adresse pour vérifier la distance.</p>
+        </div>
+        <p class="note">Distance à vol d'oiseau entre votre adresse et Tallineau, 33 rue de la Maladrie, 44120 Vertou. Adresses : Base Adresse Nationale (IGN).</p>
+      </div>
+    </aside>
   </div>
-</section>
+</main>
 
-
-
-<span class="foot">Tallineau · maquette réalisée dans le cadre d'un projet étudiant</span>
+<footer>
+  <div class="wrap">
+    <span>Tallineau · Solutions d'emballage · 33 rue de la Maladrie, 44120 Vertou</span>
+    <span>Site réalisé dans le cadre d'un projet étudiant</span>
+  </div>
+</footer>
 
 <script>
 {
-const JOURS=["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"];
+// ⚙️ Colle ici l'URL de ton script Google Apps Script (voir README.md)
+const SCRIPT_URL="https://github.com/loukabonneau/tall-eco";
+
+const BASE={lat:47.184269,lon:-1.480977,nom:"Tallineau, Vertou"};
+const RAYON_KM=100;
+const GEO="https://data.geopf.fr/geocodage/search";
+const VILLES=[["Saint-Nazaire",47.273,-2.214],["Angers",47.478,-0.563],["Cholet",47.06,-0.879],["La Roche-sur-Yon",46.670,-1.426],["Les Sables-d'Olonne",46.497,-1.783],["Rennes",48.117,-1.678],["Vannes",47.658,-2.760]];
+
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const JOURS=["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"];
+
 $("days").innerHTML=JOURS.map((j,i)=>`<label><input type="checkbox" value="${j}" ${i<5?"checked":""}><span>${j}</span></label>`).join("");
-
+$("chips").innerHTML=[10,25,50,100,250].map(n=>`<button type="button" data-n="${n}">${n === 250 ? "250 et +" : "≈ "+n}</button>`).join("");
 const qty=$("cartons");
-const step=d=>{const v=Math.max(1,Math.min(10000,(parseInt(qty.value,10)||0)+d));qty.value=v;};
-$("moins").addEventListener("click",()=>step(-1));
-$("plus").addEventListener("click",()=>step(1));
+const setQty=v=>qty.value=Math.max(1,Math.min(100000,v));
+$("moins").addEventListener("click",()=>setQty((parseInt(qty.value,10)||0)-5));
+$("plus").addEventListener("click",()=>setQty((parseInt(qty.value,10)||0)+5));
+$("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setQty(+b.dataset.n);});
 
-// ⚙️ Colle ici l'URL de ton script Google Apps Script (voir README.md)
-const SCRIPT_URL="https://script.google.com/macros/s/AKfycbyjfoG4MNYWCrFR8TE-I5JUUoyfkJuuTJCVb1_kBuqfTUuQHmfKjiT08ncn1G5PAw4Y7w/exec";
+// ---------- Distance ----------
+const rad=d=>d*Math.PI/180;
+function distanceKm(a,b){
+  const R=6371,dLat=rad(b.lat-a.lat),dLon=rad(b.lon-a.lon);
+  const h=Math.sin(dLat/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLon/2)**2;
+  return 2*R*Math.asin(Math.sqrt(h));
+}
+
+// ---------- Carte ----------
+let lieu=null; // {label, lat, lon, km}
+function drawMap(){
+  const S=400,C=S/2,VUE=135,k=(C-16)/VUE;
+  const proj=(lat,lon)=>[C+(lon-BASE.lon)*Math.cos(rad(BASE.lat))*111.32*k, C-(lat-BASE.lat)*110.57*k];
+  const r=RAYON_KM*k,d45=r*Math.SQRT1_2;
+  let s=`<rect width="${S}" height="${S}" rx="14" fill="#f2f7fb"/>`;
+  s+=`<circle cx="${C}" cy="${C}" r="${r}" fill="#eef7ea" stroke="#74b859" stroke-width="2.5"/>`;
+  s+=`<circle cx="${C}" cy="${C}" r="${r/2}" fill="none" stroke="#74b859" stroke-width="1" stroke-dasharray="4 5" opacity=".7"/>`;
+  s+=`<text x="${C+d45+6}" y="${C+d45+16}" font-size="13" font-weight="700" fill="#3f7d2a">100 km</text>`;
+  s+=`<text x="${C+r/2*Math.SQRT1_2+4}" y="${C+r/2*Math.SQRT1_2+14}" font-size="11" fill="#3f7d2a" opacity=".8">50 km</text>`;
+  for(const [n,la,lo] of VILLES){
+    const [x,y]=proj(la,lo);
+    const droite=x>S-110;
+    s+=`<circle cx="${x}" cy="${y}" r="3" fill="#8aa1b3"/><text x="${droite?x-6:x+6}" y="${y+4}" text-anchor="${droite?"end":"start"}" font-size="11" fill="#5a6b7a">${esc(n)}</text>`;
+  }
+  s+=`<circle cx="${C}" cy="${C}" r="9" fill="#1179bd" stroke="#fff" stroke-width="3"/><text x="${C}" y="${C+27}" text-anchor="middle" font-size="12" font-weight="700" fill="#14324a">Tallineau · Vertou</text>`;
+  if(lieu){
+    let [x,y]=proj(lieu.lat,lieu.lon);
+    const col=lieu.km<=RAYON_KM?"#3f7d2a":"#c8371e";
+    const dx=x-C,dy=y-C,dist=Math.hypot(dx,dy),max=C-26;
+    const hors=dist>max;
+    if(hors){x=C+dx/dist*max;y=C+dy/dist*max;}
+    s+=`<line x1="${C}" y1="${C}" x2="${x}" y2="${y}" stroke="${col}" stroke-width="2" stroke-dasharray="6 5"/>`;
+    s+=`<path d="M${x} ${y} l-9 -16 a10.5 10.5 0 1 1 18 0 z" fill="${col}" stroke="#fff" stroke-width="2"/><circle cx="${x}" cy="${y-22}" r="3.6" fill="#fff"/>`;
+    let px=(C+x)/2,py=(C+y)/2;
+    if(Math.hypot(x-C,y-C)<70){px=x;py=y-46;}
+    const txt=(hors?"→ ":"")+Math.round(lieu.km)+" km",w=txt.length*7.5+20;
+    px=Math.min(Math.max(px,w/2+6),S-w/2-6);py=Math.min(Math.max(py,18),S-18);
+    s+=`<rect x="${px-w/2}" y="${py-13}" width="${w}" height="24" rx="12" fill="#fff" stroke="${col}" stroke-width="1.5"/><text x="${px}" y="${py+4}" text-anchor="middle" font-size="12" font-weight="700" fill="${col}">${txt}</text>`;
+  }
+  $("map").innerHTML=s;
+}
+
+function showVerdict(){
+  const v=$("verdict"),il=$("inline");
+  il.textContent="";il.className="inline";
+  if(lieu){const km=Math.round(lieu.km*10)/10;il.textContent=lieu.km<=RAYON_KM?`${String(km).replace(".",",")} km de Vertou : dans la zone de collecte.`:`${String(km).replace(".",",")} km de Vertou : trop loin, nous ne pouvons pas venir.`;il.className="inline "+(lieu.km<=RAYON_KM?"in":"out");}
+  if(!lieu){v.className="verdict wait";v.innerHTML="<b>— km</b><p>Saisissez votre adresse pour vérifier la distance.</p>";updateSend();return;}
+  const km=lieu.km.toLocaleString("fr-FR",{maximumFractionDigits:1});
+  if(lieu.km<=RAYON_KM){
+    v.className="verdict in";
+    v.innerHTML=`<b>${km} km</b><p>Vous êtes dans notre zone : Tall-Eco peut venir chercher vos cartons.</p>`;
+  }else{
+    v.className="verdict out";
+    v.innerHTML=`<b>${km} km</b><p>Désolé, nous ne pouvons pas venir chercher vos cartons : votre adresse est trop loin (au-delà de ${RAYON_KM} km de Vertou).</p>`;
+  }
+  updateSend();
+}
+function updateSend(){
+  const loin=lieu&&lieu.km>RAYON_KM;
+  $("send").disabled=!!loin;
+  $("send").textContent=loin?"Adresse hors zone de collecte":"Demander la collecte";
+}
+
+// ---------- Autocomplétion adresse ----------
+const inp=$("adresse"),ul=$("sugg");
+let items=[],actif=-1,timer=null,ctrl=null;
+function closeSugg(){ul.style.display="none";inp.setAttribute("aria-expanded","false");actif=-1;}
+function renderSugg(){
+  if(!items.length){closeSugg();return;}
+  ul.innerHTML=items.map((f,i)=>`<li role="option" id="s${i}" data-i="${i}" aria-selected="${i===actif}">${esc(f.properties.name)}<small>${esc(f.properties.postcode||"")} ${esc(f.properties.city||"")}</small></li>`).join("");
+  ul.style.display="block";inp.setAttribute("aria-expanded","true");
+}
+async function chercher(q,limit=5){
+  if(ctrl)ctrl.abort();ctrl=new AbortController();
+  const r=await fetch(`${GEO}?q=${encodeURIComponent(q)}&limit=${limit}&autocomplete=1`,{signal:ctrl.signal});
+  if(!r.ok)throw new Error("geo");
+  const j=await r.json();
+  return (j.features||[]).filter(f=>f.geometry&&Array.isArray(f.geometry.coordinates));
+}
+function choisir(f){
+  const [lon,lat]=f.geometry.coordinates;
+  lieu={label:f.properties.label,lat,lon,km:distanceKm(BASE,{lat,lon})};
+  inp.value=f.properties.label;
+  $("e-adresse").textContent="";
+  closeSugg();drawMap();showVerdict();
+}
+inp.addEventListener("input",()=>{
+  $("msg").textContent="";$("msg").className="msg";
+  lieu=null;drawMap();showVerdict();updateSend();
+  clearTimeout(timer);
+  const q=inp.value.trim();
+  if(q.length<3){items=[];closeSugg();return;}
+  timer=setTimeout(async()=>{
+    try{items=await chercher(q);actif=-1;renderSugg();}
+    catch(e){if(e.name!=="AbortError"){items=[];closeSugg();}}
+  },250);
+});
+inp.addEventListener("keydown",e=>{
+  if(ul.style.display!=="block")return;
+  if(e.key==="ArrowDown"){e.preventDefault();actif=(actif+1)%items.length;renderSugg();}
+  else if(e.key==="ArrowUp"){e.preventDefault();actif=(actif-1+items.length)%items.length;renderSugg();}
+  else if(e.key==="Enter"&&actif>=0){e.preventDefault();choisir(items[actif]);}
+  else if(e.key==="Escape"){closeSugg();}
+});
+ul.addEventListener("mousedown",e=>{const li=e.target.closest("li");if(li){e.preventDefault();choisir(items[+li.dataset.i]);}});
+inp.addEventListener("blur",()=>setTimeout(async()=>{
+  closeSugg();
+  const q=inp.value.trim();
+  if(!lieu&&q.length>=5){try{const r=await chercher(q,1);if(r[0])choisir(r[0]);}catch(_){}}
+},150));
+
+// ---------- Validation & envoi ----------
 const showMsg=(t,ok)=>{const m=$("msg");m.textContent=t;m.className="msg "+(ok?"ok":"ko");};
-
-function validate(){
+async function validate(){
   let ok=true;const set=(k,t)=>{$("e-"+k).textContent=t;if(t)ok=false;};
   set("entreprise",$("entreprise").value.trim()?"":"Indiquez le nom de l'entreprise.");
   const n=parseInt(qty.value,10);
-  set("cartons",n>=1&&n<=10000?"":"Indiquez un nombre entre 1 et 10 000.");
-  set("adresse",$("adresse").value.trim().length>=8?"":"Indiquez l'adresse complète de collecte.");
+  set("cartons",n>=1&&n<=100000?"":"Indiquez une estimation (au moins 1 carton).");
+  if(!lieu&&inp.value.trim().length>=5){try{const r=await chercher(inp.value.trim(),1);if(r[0])choisir(r[0]);}catch(_){}}
+  set("adresse",lieu?"":"Choisissez votre adresse dans la liste proposée.");
   const jours=[...document.querySelectorAll("#days input:checked")].map(x=>x.value);
   let h="";
   if(!jours.length)h="Choisissez au moins un jour.";
   else if(!$("ouv").value||!$("ferm").value)h="Indiquez la plage horaire.";
   else if($("ouv").value>=$("ferm").value)h="L'heure de fermeture doit être après l'ouverture.";
   set("horaires",h);
-  return ok?{entreprise:$("entreprise").value.trim(),cartons:n,adresse:$("adresse").value.trim(),jours,ouverture:$("ouv").value,fermeture:$("ferm").value,precisions:$("prec").value.trim()}:null;
+  if(!ok)return null;
+  return {entreprise:$("entreprise").value.trim(),cartons:n,adresse:lieu.label,distance_km:lieu.km.toFixed(1),latitude:lieu.lat,longitude:lieu.lon,jours:jours.join(", "),ouverture:$("ouv").value,fermeture:$("ferm").value,precisions:$("prec").value.trim(),contact:$("contact").value.trim()};
 }
 
 $("form").addEventListener("submit",async e=>{
   e.preventDefault();
-  const d=validate();
+  $("msg").textContent="";$("msg").className="msg";
+  const d=await validate();
   if(!d){showMsg("Il manque quelques informations, voir ci-dessus.",false);return;}
+  if(lieu.km>RAYON_KM){showMsg(`Désolé, nous ne pouvons pas venir : votre adresse est à ${Math.round(lieu.km)} km de Vertou, trop loin pour notre service de collecte (${RAYON_KM} km maximum).`,false);return;}
   if(!SCRIPT_URL.startsWith("https://")){showMsg("Le formulaire n'est pas encore relié à la base de données (voir README.md).",false);return;}
   const btn=$("send");btn.disabled=true;btn.textContent="Envoi…";
   try{
-    const body=new URLSearchParams({entreprise:d.entreprise,cartons:d.cartons,adresse:d.adresse,jours:d.jours.join(", "),ouverture:d.ouverture,fermeture:d.fermeture,precisions:d.precisions});
-    await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",body});
-    showMsg(`Merci ! Demande enregistrée pour ${d.cartons} carton${d.cartons>1?"s":""}. Tallineau passera ${d.jours.join(", ")} entre ${d.ouverture} et ${d.fermeture}.`,true);
-    $("form").reset();$("days").querySelectorAll("input").forEach((x,i)=>x.checked=i<5);qty.value=10;
-  }catch(err){showMsg("L'envoi a échoué. Réessayez dans un instant.",false);}
-  finally{btn.disabled=false;btn.textContent="Demander la collecte";}
+    await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",body:new URLSearchParams(d)});
+    showMsg(`Merci ! Demande enregistrée pour environ ${d.cartons} carton${d.cartons>1?"s":""}. Tall-Eco passera ${d.jours} entre ${d.ouverture} et ${d.fermeture}.`,true);
+    $("form").reset();
+    document.querySelectorAll("#days input").forEach((x,i)=>x.checked=i<5);
+    qty.value=20;lieu=null;drawMap();showVerdict();
+  }catch(_){showMsg("L'envoi a échoué. Vérifiez votre connexion et réessayez.",false);}
+  finally{updateSend();}
 });
 
-
+drawMap();
 }
 </script>
 </body>
